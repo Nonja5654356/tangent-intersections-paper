@@ -1,0 +1,262 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{lipsum}
+\usepackage[numbers, square, comma]{natbib}
+\usepackage{tikz}
+\usepackage{appendix}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\setlength{\jot}{8pt}
+\DeclareMathOperator{\sgn}{sgn}
+
+\crefname{figure}{Figure}{Figures}
+\crefname{equation}{Equation}{Equations}
+\geometry{margin=1in}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{exercise}{Exercise}[subsection]
+
+\title{On the intersections between power functions and their tangent lines}
+\author{Eckhardt Alvarez Ian}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper presents a primarily algebraic approach to determining the
+intersection points between the power function $Cx^n$ and its tangent
+line at a point $x=a$. Although this problem can be treated using
+convexity or standard analytic arguments, the goal here is to obtain the
+results using only algebra together with basic calculus.
+
+The main theorem shows that when $n$ is even, the tangent line to
+$Cx^{n}$ at $x=a$ intersects the curve only at the tangency point.
+When $n$ is odd and $a\neq 0$, there are exactly two distinct
+intersections: one at $x=a$ and a second at a point of the form
+$x=-ka$ with $k\in\mathbb{R}^{+}$. Several extensions and open
+conjectures for linear combinations of power functions are also
+recorded.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+The goal of this paper is to find a primarily algebraic approach to finding intersections between the power function $Cx^n$ and its tangent line at a point $a$, although this can be approached using convexity or other analytic methods, it interested me to find the proofs, theorems and conjectures presented in this paper with only algebra together with basic calculus.
+
+The main result shows that the tangent line intersects $Cx^{n}$ only at $x=a$ when $n$ is even, and exactly twice when $n$ is odd and $a$ is nonzero, for $a=0$, the only intersection for all $n$ is at $x=a=0$.
+
+\section{Main Results}
+\subsection{Equation to find the tangent lines of power functions}
+To find the point where a tangent line is equal to the equation it is tangent to we need to look into the point-slope equation, which states:
+\[
+y - y_1 = m(x - x_1) \implies y = m(x- x_1) + y_1
+\]
+where $m$ is the slope at the point and $(x_1, y_1)$ is the point where the line crosses, for the tangent line of any differentiable function $f(x)$ we can use its derivative at a point $a$ to determine the slope and then use $(a, f(a))$ as the position of our point, giving us the equation:
+\[
+y = \frac{df(a)}{dx}(x - a) + f(a)
+\]
+to know the points where this equation intersects with the function it is tangent to, we need to set the equation equal to the original function $f(x)$, giving us:
+\begin{equation}\label{eq:1}
+f(x) = \frac{df(a)}{dx}(x - a) + f(a)
+\end{equation}
+The functions we are concerned about in this paper are the functions in the form $f(x) = Cx^n$ for some $C\in\mathbb{R}\setminus\{0\}$, thus \eqref{eq:1} becomes:
+\[
+Cx^n = Cnxa^{n-1} - Cna^n + Ca^n
+\]
+Which we could rearrange as:
+\[
+Cx^n - Cnxa^{n-1} + (n-1)Ca^n = 0
+\]
+which, by dividing both sides by $C$, we see it is equivalent to the $x^n$ case:
+\begin{equation}\label{eq:Main}
+x^n - nxa^{n-1} + (n-1)a^n = 0
+\end{equation}
+Since the tangent line has an intersection at $x=a$ with a multiplicity of 2, we can factorize $(x-a)^2$ from \eqref{eq:Main}, and by long division \eqref{eq:Main}:
+\[
+(x-a)^2(x^{n-2} + 2x^{(n-2)-1}a + \cdots + ((n-1)-2)x^2a^{(n-2)-2} + ((n-1)-1)xa^{(n-2)-1} + (n-1)a^{n-2}) = 0
+\]
+Which can be represent with the following summation:
+\begin{equation}\label{eq:sum}
+(x-a)^2\sum_{i=1}^{n-1}ix^{n-1-i}a^{i-1} = 0
+\end{equation}
+
+
+\subsection{Basic cases}
+If $n=1$, \eqref{eq:Main} becomes 0=0, but since at $n=1$, the equation becomes a line equation, the tangent line to any point of it is equal to the whole curve, so at $n=1$, it intersects the whole curve at all points.
+
+If $a=0$, \eqref{eq:Main} becomes
+\[
+x^n=0
+\]
+Which only has solution $x=0$, and if $x=0$ it becomes
+\[
+(n-1)a^n=0 \implies a^n=0
+\]
+Whose only solution is $a=0$, so we conclude that for all $n\in\mathbb{N}$, the only intersection between $x^n$ and it's tangent line at the point $a=0$, is at $x=a=0$, and the only way for the tangent line to intersect at $x=0$ is if and only if $a=0$.
+
+If $x=a$, \eqref{eq:sum} becomes
+\[
+(x-a)^2\sum_{i=1}^{n-1}ia^{n-1-i}a^{i-1}=(x-a)^2\sum_{i=1}^{n-1}ia^{n-2}=(x-a)^2a^{n-2}\sum_{i=1}^{n-1}i=(x-a)^2a^{n-2}\dfrac{n(n-1)}{2}=0
+\]
+As we can see, at $x=a$, the summation equals $a^{n-2}\frac{n(n-1)}{2}$, which is always greater than zero for all nonzero $a$, from this we can conclude that the sum does not have any roots at $x=a$, so all the roots that we find from it will be distinct from $x=a$.
+
+
+For $n=2$, \eqref{eq:Main} can be factorized as
+\[
+(x-a)(x-a)=0
+\]
+So for $n=2$, the only intersection is at $x=a$.
+
+For $n=3$, \eqref{eq:Main} can be factorized as
+\[
+(x-a)^2(x+2a)
+\]
+So the only distinct intersections are at $x=a$ and at $x=-2a$.
+ 
+\subsection{Main theorem}
+\begin{theorem} The only intersection between the curve $f(x)=Cx^n$ for some $C\in\mathbb{R}\setminus\{0\}$ and $n\in\mathbb{Z}^+$ its tangent line at a point $a$ is at $x=a$ if $n$ is even, for odd $n>1$, if $a=0$, the only intersection is at $x=a$, for nonzero $a$ there are only 2 distinct intersections are at $x=a$ and another distinct unique point of the form $x=-ka$ for some $k\in\mathbb{R}^+$.
+\end{theorem}
+\begin{proof}
+To prove this theorem, we need to prove 2 cases:
+\subsubsection{Case 1 (even $n>2$):}
+Let $G(x) = \sum_{i=1}^{n-1}ix^{n-1-i}a^{i-1}$, then \eqref{eq:Main} becomes:
+\begin{equation}\label{eq:mini}
+(x-a)^2G(x) = 0
+\end{equation}
+We now need to prove $G(x)$ is always positive, thus, $G(x)$ would not have any real roots and then the only roots of \eqref{eq:sum} are at $x=a$, so the intersections would only be at $x=a$, for that, we will prove that $\frac{n}{2}a^{n-2}$ is a lower bound of $G(x)$:
+\begin{proof}
+\[
+\sum_{i=1}^{n-1}ix^{n-1-i}a^{i-1} \geq\frac{n}{2}a^{n-2} \implies \sum_{i=1}^{n-1}ix^{n-1-i}a^{i-n+1} \geq \frac{n}{2} \implies \sum_{i=1}^{n-1}i\left(\frac{x}{a}\right)^{n-1-i} \geq \frac{n}{2}
+\]
+For $x\neq a$ (since for $x=a$ we know there is an intersection), let $k=\frac{a}{x}$:
+\begin{align*}
+\sum_{i=1}^{n-1}i\left(\frac{x}{a}\right)^{n-1-i} &= \sum_{i=1}^{n-1}ik^{n-1-i} = \left(\frac{1}{k}\right)^{n-1}\sum_{i=1}^{n-1}ik^i = \left(\frac{1}{k}\right)^{n-1}\left(\frac{k(1-k^{n-1})}{(1-k)^{2}}-\frac{(n-1)k^{n}}{1-k}\right)\\
+&= \frac{k(1-k^{n-1})}{k^{n-1}(1-k)^{2}}-\frac{(n-1)k^{n}}{k^{n-1}(1-k)} =\frac{1-k^{n-1}}{k^{n-2}(1-k)^{2}}-\frac{(n-1)k}{1-k}\\
+&= \frac{(1-k^{n-1})-(n-1)k(k^{n-2}(1-k))}{k^{n-2}(1-k)^{2}} = \frac{(1-k^{n-1})-(n-1)k^{n-1}(1-k)}{k^{n-2}(1-k)^{2}}\\
+&= \frac{1-k^{n-1}-(n-1)k^{n-1}+(n-1)k^{n}}{k^{n-2}(1-k)^{2}} = \frac{1-nk^{n-1}+(n-1)k^{n}}{k^{n-2}(1-k)^{2}}
+\end{align*}
+Let $r = \frac{1}{k} = \frac{x}{a}$, then:
+\begin{align*}
+\frac{1-nk^{n-1}+(n-1)k^{n}}{k^{n-2}(1-k)^{2}} &= \frac{1-n(1/r)^{n-1}+(n-1)(1/r)^{n}}{(1/r)^{n-2}(1-1/r)^{2}} = \frac{1-n/r^{n-1}+(n-1)/r^{n}}{(1/r^{n-2})((r-1)/r)^{2}}\\
+&= \dfrac{\frac{r^{n}-nr+n-1}{r^{n}}}{\frac{1}{r^{n-2}}\frac{(r-1)^{2}}{r^{2}}} = \frac{r^{n}-nr+n-1}{r^{n}}\cdot \frac{r^{n}}{(r-1)^{2}}\\
+&= \frac{r^{n}-nr+n-1}{(r-1)^{2}}
+\end{align*}
+We now substitute this closed form of the summation into the inequality, giving us the following:
+\begin{align*}
+\frac{r^{n}-nr+n-1}{(r-1)^{2}} \geq \frac{n}{2} &\implies \frac{r^{n}-nr+n-1}{(r-1)^{2}} - \frac{n}{2} \geq 0 \implies \frac{2r^{n}-2nr+2n-2-n(r-1)^2}{2(r-1)^{2}} \geq 0\\
+&\implies \frac{2r^{n}-2nr+2n-2-n(r^2-2r+1)}{2(r-1)^{2}} \geq 0 \\
+&\implies \frac{2r^{n}-2nr+2n-2-nr^2+2rn+n}{2(r-1)^{2}} \geq 0\\
+&\implies \frac{2r^n+n-nr^2-2}{2(r-1)^{2}} \geq 0
+\end{align*}
+Since $2(r-1)^2$ is always strictly grater than zero because $r$ is never 1, the inequality becomes:
+\[
+2r^n+n-nr^2-2 \geq 0
+\]
+The leading coefficient of the left hand side polynomial is $n > 2$ so we need to find its inflection points to see where its minima are located, letting $B(r)=2r^n+n-nr^2-2$, $B'(r) = 2nr^{n-1}-2nr = 2nr(r^{n-2}-1)$, so the inflection points are located where $2nr=0$ and $r^{n-2}-1=0$, the former is trivial, giving us the inflection point at $r=0$, for the latter we use the fact that $n$ is an even integer greater than 2, thus $n-2$ is even and so we get the inflection points at $r=1$ and $r=-1$.
+
+From this, we analyze $B''(r)$ to check if the points are a minimum or maximum.
+\[
+B''(r) = 2n(n-1)r^{n-2}-2n
+\]
+
+-At $r=1$, $B''(r)= 2n(n-1) - 2n= 2n(n-1-1) = 2n(n-2)$, as $n>2$, $B''(1)>0$ and so $r=1$ is a minimum, $B(1)=2+n-n-2=0$, so the minimum is 0.
+
+-At $r=1$, $B''(r)= 2n(n-1)(-1)^{n-2} - 2n$, as $n$ is even, $B''(-1)= 2n(n-1)-2n>0$  and so $r=-1$ is a minimum, $B(-1)=2(-1)^n+n-n(-1)^2-2=2+n-n-2=0$, so the minimum is 0.
+
+-At $r=0$, $B''(r)=2n(n-1)(0)^{n-2}-2n=-2n<0$ so it is a maximum.
+\medskip
+\\Since the minima are equal to zero, $B(r)\geq0$ and so, $G(x)\geq\frac{n}{2}a^{n-2}$, whose lowest point is at $a=0$, case which we already covered, so, $\forall a\neq0,G(x)>0$, and so \eqref{eq:mini} and by equivalence \eqref{eq:Main} only has roots at $x=a$, proving that $x^n$ and by equivalence $Cx^n$ for some $C\in\mathbb{R}\setminus\{0\}$ and some even $n$ (since we have already proven the $n=2$ case in the basic cases) only intersects its tangent line at a single unique point, the point it is tangent to, $x=a$.
+\end{proof}
+\subsubsection{Case 2: odd $n>3$}
+\begin{proof}
+If $n$ is odd, $G(x)$ has an odd degree, so it has at least one real root, and like the basic cases show, it must be distinct from $x=a$, so we now will prove that the root is unique, for that, we analyze $G'(x)$,
+\[
+G(x)=\frac{x^n - nxa^{n-1} + (n-1)a^n}{(x-a)^2} \implies G'(x)=\frac{(n-2)x^n-nax^{n-1}+nxa^{n-1}+(2-n)a^n}{(x-a)^3}
+\]
+Let $A(x)=(n-2)x^n-nax^{n-1}+nxa^{n-1}+(2-n)a^n$ and $B(x)=(x-a)^3$, we now need to show $\sgn(A(x)) = \sgn(B(x))$, with that, we will know $G'(x)>0$, $B(x)$ has a unique root at $x=a$, $B'(x)=2(x-a)^2\geq0$, so $B(x)$ is monotonically increasing, $A'(x)=n(n-2)x^{n-1}-n(n-1)ax^{n-2}+na^{n-1}$, at $x=a$
+\begin{align*}
+A'(a) &= n(n-2)a^{n-1}-n(n-1)a\cdot a^{n-2}+na^{n-1}=n(n-2)a^{n-1}-n(n-1)a^{n-1}+na^{n-1}\\
+&=a^{n-1}(n(n-2)-n(n-1)+n)=a^{n-1}(n^2-2n-n^2+n+n)=a^{n-1}(0)=0
+\end{align*}
+So $x=a$ is also a root of $A(x)$, to if it is the only real root of $A(x)$, we have to check if $A'(x)>0$
+\begin{align*}
+A'(x) &= n(n-2)x^{n-1}-n(n-1)ax^{n-2}+na^{n-1}>0\\
+&\implies n((n-2)x^{n-1}-(n-1)ax^{n-2}+a^{n-1})>0\\
+&\implies (n-2)x^{n-1}-(n-1)ax^{n-2}+a^{n-1}>0\\
+&\implies (n-2)x^{n-1}+a^{n-1}>(n-1)ax^{n-2}\\
+&\implies (n-2)+\dfrac{a^{n-1}}{x^{n-1}}>(n-1)\frac{a}{x}
+\end{align*}
+Let $r=\frac{a}{x}$, then:
+\[
+(n-2)+r^{n-1}>(n-1)r \implies n-2+r^{n-1}-(n-1)r>0
+\]
+Let $A_r(r)=n-2+r^{n-1}-(n-1)r$, we now check the derivative of the function to check its inflection points and prove $A'(x)>0$:
+\[ 
+A_r'(r)=(n-1)r^{n-2}-(n-1)=(n-1)(r^{n-2}-1)
+\]
+So $A_r(r)$ only has an inflection point on $r^{n-2}=1$, and since $n>3$ is odd, the only inflection point is at $r=1$, $A_r''(r)=(n-1)(n-2)r^{n-3}$ and so $A_r''(1)=(n-1)(n-3)>0$ so $r=1$ is a minimum, $A_r(1)=n-2+1^{n-1}-n+1=n-2+1-n+1=0$, so the minimum of $A_r$ is at $r=1$, and in that point $x=a$, so $B(x)=0$, making $G'(x)$ indeterminate, so without $x=a$, $A_r>0$, proving that the only root of $A(x)$ is at $x=a$.
+\bigskip\\
+Since $A'(x)>0$, $A(x)$ is monotonically increasing, since $A(x)$ and $B(x)$ are both monotonically increasing, $\sgn(A(x))=\sgn(B(x))$, making $G'(x)=\frac{A(x)}{B(x)}>0$ except at the point $x=a$, which we can ignore since we already covered for it, thus, since $G'(x)>0$, the root of $G(x)$ when $n$ is odd, is unique, and as we indicate on the basic cases, it must be distinct.
+
+We now proceed to analyze $G(x)$ for nonzero $a$:
+\[
+G(x)= \sum_{i=1}^{n-1}ix^{n-1-i}a^{i-1} = \dfrac{a^{n-2}}{a^{n-2}}\sum_{i=1}^{n-1}ix^{n-1-i}a^{i-1} = \frac{1}{a^{n-2}}\sum_{i=1}^{n-1}i\left(\frac{x}{a}\right)^{n-1-i}
+\]
+If $\sgn(x)=\sgn(a)$, $\frac{x}{a}>0$, so $\sum_{i=1}^{n-1}i\left(\frac{x}{a}\right)^{n-1-i}>0$, this because we are adding up positive terms, $\sgn(\frac{1}{a^{n-2}})=sgn(a)$, and so $G(x)>0$ if $a>0$ and $G(x)<0$ if $a<0$, so the only possible root is located at the opposite side of the $y$-axis from $a$, i.e, the roots of $G(x)$ must be in the form $x=-ka$ for some $k\in\mathbb{R}^+$
+\end{proof}
+With this 2 cases and the basic cases covering for the missing values for $n$, this completes the proof.
+\renewcommand\qedsymbol{$\blacksquare$}
+\end{proof}
+\renewcommand\qedsymbol{$\blacksquare$}
+\section{Other results}
+\begin{theorem}
+The linear combination of power functions of even degree with positive coefficients ($F(x)=\sum_{i=0}^k=C_ix^{n_i}$ with $C_i\in\mathbb{R}^+$ and $n_i\in\mathbb{Z}^+$ even), the only intersection with its tangent line is at $x=a$
+\end{theorem}
+\begin{proof}
+For the polynomial in the form
+\[
+\sum_{i=0}^k C_ix^{n_i}
+\]
+with $C_i\in\mathbb{R}^+$ and $n_i\in\mathbb{Z}^+$ even, the equation for the intersections with its tangent line at a point $a$ is:
+\begin{align}
+\sum_{i=0}^k C_ix^{n_i} &= (\sum_{i=0}^k C_in_ia^{(n_i)-1})(x-a) + \sum_{i=0}^k C_ia^{n_i}\notag\\
+&= \sum_{i=0}^k C_ixn_ia^{(n_i)-1} - \sum_{i=0}^k C_ia\cdot a^{(n_i)-1} + \sum_{i=0}^k C_ia^{n_i}\notag\\
+&= \sum_{i=0}^k C_ixn_ia^{(n_i)-1} - \sum_{i=0}^k C_ia^{n_i} + \sum_{i=0}^k C_ia^{n_i}\notag
+\end{align}
+\begin{align}
+&\implies \sum_{i=0}^k C_ix^{n_i} - \sum_{i=0}^k C_ixn_ia^{(n_i)-1} + \sum_{i=0}^k C_ia^{n_i} - \sum_{i=0}^k C_ia^{n_i} = 0\notag\\
+&\implies \sum_{i=0}^k C_ix^{n_i} - C_ixn_ia^{(n_i)-1} + C_ia^{n_i} - C_ia^{n_i} = 0\label{eq:linear}
+\end{align}
+As we see, the intersections of the linear combination are equal to the sum of all the tangent line polynomials, and the sum only equals zero is if all the terms equal zero (this because in the even $n$ case in the main theorem, we prove that $G(x)>0$, and so, \eqref{eq:Main} is always positive for all even $n$), and since we have proven that for all even $n\in\mathbb{Z}^+$ the only intersection is at $x=a$, the only value of $x$ that suffices \eqref{eq:linear} is $x=a$, proving the theorem.
+\end{proof}
+
+\section{Remarks and Conjectures}
+In this final section we record several observations that arose while the research of the paper.
+\setcounter{theorem}{1}
+\begin{conjecture}
+The linear combination of exponents of odd degree with positive coefficient ($\sum_{i=1}^k C_ix^{n_i}$ for $C_i\in\mathbb{R}^+$ and $n_i\in\mathbb{Z}+$ odd) has only one intersection with its tangent line at $a=0$, this being $x=a=0$, and 2 intersections for nonzero $a$, one at $x=a$ and the other one at $x=-ka$ for some $k\in\mathbb{R}^+$
+\end{conjecture}
+\begin{conjecture}
+The linear combination of exponents of even degree ($\sum_{i=0}^kC_ix^{n_i}$ with $C_i\in\mathbb{R}\setminus\{0\}$ and $n_i\in\mathbb{Z}^+$ even) there are at most 3 unique intersections with its tangent line.
+\end{conjecture}
+\begin{conjecture}
+The linear combination of exponents of odd degree ($\sum_{i=1}^k C_ix^{n_i}$ for $C_i\in\mathbb{R}\setminus\{0\}$ and $n_i\in\mathbb{Z}^+$ odd) has only up to $k+1$ intersections, $k$ being the number of terms.
+\end{conjecture}
+\begin{conjecture}
+Denote the constant term for the unique intersection of $Cx^n$ for odd n of the form $x=-ka$ for the degree $n$ as $k(n)$, then $k(n)$ satisfies the following:
+\begin{enumerate}
+\item $k(n)\in[2,1)$
+\item $k(n)>k(m) \iff m>n$
+\item $\displaystyle\lim_{n\to\infty}k(n)=1$
+\end{enumerate}
+\end{conjecture}
+We leave these conjectures open for further research.
+\end{document}
